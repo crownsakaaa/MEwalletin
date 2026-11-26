@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070b07;
+  --panel: #141a14;
+  --panel2: #1d251d;
+  --text: #f2f7ee;
+  --mute: #8d9a8a;
+  --lime: #c6f432;
+  --green: #22c55e;
+  --onlime: #0b1405;
+  --red: #ff7a6b;
+  --line: #27322a;
+
+  /* Compatibility aliases for shared modal tokens */
+  --p-bg: var(--bg);
+  --p-surface: var(--panel);
+  --p-surface-2: var(--panel2);
+  --p-border: var(--line);
+  --p-ink: var(--text);
+  --p-muted: var(--mute);
+  --p-accent: var(--lime);
+  --p-accent-ink: var(--onlime);
+  --p-ok: var(--lime);
+  --p-danger: var(--red);
+  --p-warn: #facc15;
+}
+
+:root[data-theme="light"] {
+  --bg: #eef3e6;
+  --panel: #ffffff;
+  --panel2: #e4ecd6;
+  --text: #0f1a0b;
+  --mute: #5d6b57;
+  --line: #d3ddc3;
+  --red: #d4412f;
+  --p-ok: #15803d;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --bg: #eef3e6;
+    --panel: #ffffff;
+    --panel2: #e4ecd6;
+    --text: #0f1a0b;
+    --mute: #5d6b57;
+    --line: #d3ddc3;
+    --red: #d4412f;
+    --p-ok: #15803d;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+  }
+}
+
+.font-num,
+.font-mono-num {
+  font-family: var(--font-num), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--panel2) inset;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Mockup SVG semantic colors matching crownsakaaa/MEwalletin */
+.s-bg { fill: var(--bg); }
+.s-p { fill: var(--panel); }
+.s-p2 { fill: var(--panel2); }
+.s-l { fill: var(--lime); }
+.s-t { fill: var(--text); }
+.s-m { fill: var(--mute); }
+.s-g { fill: var(--green); }
+.s-y { fill: #facc15; }
+.s-o { fill: var(--onlime); }
+.s-r { fill: var(--red); }
+
+/* Balance Card & Concentric Rings (from MEwalletin repo) */
+.wc {
+  position: relative;
+  border-radius: 22px;
+  background-color: var(--lime);
+  color: var(--onlime);
+  background-size: cover;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 206'%3E%3Cg fill='none' stroke='%230b1405' stroke-opacity='.12' stroke-width='1.2'%3E%3Ccircle cx='320' cy='230' r='90'/%3E%3Ccircle cx='320' cy='230' r='130'/%3E%3Ccircle cx='320' cy='230' r='170'/%3E%3Ccircle cx='320' cy='230' r='210'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.wc-circles::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  width: 34px;
+  height: 22px;
+  background: radial-gradient(circle at 11px 11px, rgba(11, 20, 5, 0.9) 10.5px, transparent 11px),
+    radial-gradient(circle at 23px 11px, rgba(11, 20, 5, 0.45) 10.5px, transparent 11px);
+}
+
+.wc-fgn {
+  background-color: #10150f;
+  color: #f2f7ee;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 206'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'%3E%3Ccircle cx='320' cy='230' r='90'/%3E%3Ccircle cx='320' cy='230' r='130'/%3E%3Ccircle cx='320' cy='230' r='170'/%3E%3Ccircle cx='320' cy='230' r='210'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.wc-fgn.wc-circles::before {
+  background: radial-gradient(circle at 11px 11px, #ffffff 10.5px, transparent 11px),
+    radial-gradient(circle at 23px 11px, rgba(255, 255, 255, 0.45) 10.5px, transparent 11px);
+}
+
+@keyframes flipc {
+  0% { transform: none; }
+  40%, 60% { transform: translateY(-14px) scale(0.97); opacity: 0.65; }
+  100% { transform: none; opacity: 1; }
+}
+
+.card-flip {
+  animation: flipc 0.48s ease;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    opacity: 0.2;
+    transform: scaleY(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 34;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-step-in {
+  animation: stepIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom center;
+  animation: barGrow 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: checkDraw 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.animate-check-pop {
+  animation: checkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ring-pulse {
+  animation: ringPulse 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes burstPop {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.22);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+  75% {
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes burstShockwave {
+  0% {
+    opacity: 0.95;
+    border-width: 4px;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    border-width: 1px;
+    transform: scale(2.45);
+  }
+}
+
+@keyframes sparkShoot {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot)) translateX(36px) scale(1.1);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rot)) translateX(var(--dist)) scale(0.15);
+  }
+}
+
+.animate-burst-pop {
+  animation: burstPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-burst-shockwave {
+  animation: burstShockwave 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spark-shoot {
+  animation: sparkShoot 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip,
+  .animate-step-in,
+  .animate-modal-pop,
+  .animate-bar-grow,
+  .animate-check-draw,
+  .animate-check-pop,
+  .animate-ring-pulse,
+  .animate-burst-pop,
+  .animate-burst-shockwave,
+  .animate-spark-shoot {
+    animation: none !important;
+  }
+  .animate-check-draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-printable,
+  #receipt-printable * {
+    visibility: visible;
+  }
+  #receipt-printable {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0b0c0e !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
